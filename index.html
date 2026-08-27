@@ -3,74 +3,368 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StoreHub Pro</title>
+    <title>NEXUS | Premium Store</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background: #f8fafc; color: #333; min-height: 100vh; }
-        header { background: linear-gradient(135deg, #1e293b, #334155); padding: 1rem 2rem; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        .logo { color: #fff; font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; }
-        nav { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
-        nav a { color: #cbd5e1; text-decoration: none; font-weight: 500; transition: 0.3s; }
-        nav a:hover { color: #fff; }
-        .search-box { display: flex; gap: 0.5rem; }
-        input[type="search"] { padding: 0.5rem 1rem; border-radius: 20px; border: none; outline: none; font-size: 0.9rem; width: 200px; }
-        button { background: #38bdf8; border: none; color: #fff; padding: 0.5rem 1.5rem; border-radius: 20px; cursor: pointer; font-weight: 600; transition: 0.3s; }
-        button:hover { background: #0ea5e9; transform: translateY(-2px); }
-        main { padding: 2rem; }
-        .category-header { background: linear-gradient(90deg, #1e293b 20%, #334155 50%, #1e293b 80%); color: #fff; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem; text-align: center; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-        .category-header h2 { font-size: 2rem; }
-        .filter-btn-group { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 2rem; }
-        .filter-btn { background: #e2e8f0; color: #334155; padding: 0.6rem 1.5rem; border-radius: 20px; cursor: pointer; border: none; font-weight: 500; transition: 0.3s; }
-        .filter-btn:hover, .filter-btn.active { background: #38bdf8; color: #fff; }
-        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem; }
-        .product-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.3s; }
-        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px rgba(0,0,0,0.15); }
-        .product-card img { width: 100%; height: 200px; object-fit: cover; }
-        .product-info { padding: 1rem; }
-        .product-info h3 { color: #1e293b; margin-bottom: 0.5rem; }
-        .product-info p { color: #64748b; font-size: 0.9rem; margin-bottom: 1rem; }
-        .product-price { font-size: 1.25rem; font-weight: 700; color: #38bdf8; margin-bottom: 1rem; }
-        .add-to-cart { background: #1e293b; width: 100%; padding: 0.6rem; border-radius: 8px; color: #fff; border: none; cursor: pointer; transition: 0.3s; }
-        .add-to-cart:hover { background: #334155; }
+        :root {
+            --bg: #0a0a0a;
+            --surface: #121212;
+            --surface-2: #1e1e1e;
+            --primary: #00f0ff; /* Neon Cyan */
+            --secondary: #ff00a0; /* Neon Pink */
+            --text: #ffffff;
+            --text-muted: #a0a0a0;
+            --border: rgba(255, 255, 255, 0.1);
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--surface-2); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* Ambient Glow Background */
+        .glow-bg {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, rgba(0,0,0,0) 50%),
+                        radial-gradient(circle, rgba(255, 0, 160, 0.1) 0%, rgba(0,0,0,0) 50%);
+            z-index: -1;
+            animation: rotateBg 30s linear infinite;
+        }
+
+        @keyframes rotateBg {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 3D Title */
+        h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.5));
+            transform: perspective(500px) rotateX(10deg);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        /* 3D Button */
+        .btn-3d {
+            position: relative;
+            padding: 1rem 2.5rem;
+            background: var(--gradient);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 5px 0 rgba(0,0,0,0.5), 0 10px 20px rgba(0,0,0,0.3);
+            transform: translateY(0);
+        }
+
+        .btn-3d:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 0 rgba(0,0,0,0.5), 0 15px 30px rgba(0,0,0,0.4);
+            filter: brightness(1.2);
+        }
+
+        .btn-3d:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.5);
+        }
+
+        /* 3D Product Grid */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            perspective: 1000px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: rotateY(10deg) translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 30px rgba(0, 240, 255, 0.3);
+            z-index: 10;
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .card:hover img {
+            transform: scale(1.1);
+            filter: blur(1px) brightness(0.8);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            transform: translateY(100%);
+            transition: 0.3s;
+        }
+
+        .card:hover .card-content {
+            transform: translateY(0);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .add-btn {
+            background: var(--surface-2);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .add-btn:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            background: var(--surface);
+        }
+
     </style>
 </head>
 <body>
-    <header>
-        <div class="logo">StoreHub Pro</div>
-        <nav>
-            <a href="#">Home</a>
-            <a href="#">Shop</a>
-            <a href="#">About</a>
-        </nav>
-        <div class="search-box">
-            <input type="search" placeholder="Search products...">
-            <button>Search</button>
-        </div>
-    </header>
 
-    <main>
-        <div class="category-header">
-            <h2>All Products</h2>
-        </div>
-        
-        <div class="filter-btn-group">
-            <button class="filter-btn active">All</button>
-            <button class="filter-btn">Electronics</button>
-            <button class="filter-btn">Clothing</button>
-            <button class="filter-btn">Accessories</button>
-        </div>
+    <div class="glow-bg"></div>
 
-        <div class="products-grid">
-            <div class="product-card">
-                <img src="https://via.placeholder.com/250" alt="Product">
-                <div class="product-info">
-                    <h3>Product Name</h3>
-                    <p>Description goes here.</p>
-                    <div class="product-price">$29.99</div>
-                    <button class="add-to-cart">Add to Cart</button>
+    <nav>
+        <div class="logo">NEXUS</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#shop">Shop</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+    <div class="hero" id="home">
+        <h1 class="reveal">NEXUS TECH</h1>
+        <p class="reveal">Experience the future of online shopping. Premium products, seamless design, and an immersive 3D interface.</p>
+        <button class="btn-3d reveal" onclick="document.getElementById('shop').scrollIntoView();">Explore Collection</button>
+    </div>
+
+    <div class="container" id="shop">
+        <div class="grid">
+            
+            <div class="card reveal">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Phone">
+                <div class="card-content">
+                    <h3>Quantum Phone X</h3>
+                    <p>Next-gen processor with holographic display.</p>
+                    <div class="price">$1,299</div>
+                    <button class="add-btn" onclick="alert('Item added to cart!')">Add to Cart</button>
                 </div>
             </div>
+
+            <div class="card reveal">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Watch">
+                <div class="card-content">
+                    <h3>Aura Smartwatch</h3>
+                    <p>Track your health with precision sensors.</p>
+                    <div class="price">$399</div>
+                    <button class="add-btn" onclick="alert('Item added to cart!')">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="card reveal">
+                <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Headphones">
+                <div class="card-content">
+                    <h3>Void ANC Headphones</h3>
+                    <p>Silence the world. Immerse in pure sound.</p>
+                    <div class="price">$249</div>
+                    <button class="add-btn" onclick="alert('Item added to cart!')">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="card reveal">
+                <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Laptop">
+                <div class="card-content">
+                    <h3>Nexus Laptop Pro</h3>
+                    <p>Unleash productivity with liquid cooling.</p>
+                    <div class="price">$1,999</div>
+                    <button class="add-btn" onclick="alert('Item added to cart!')">Add to Cart</button>
+                </div>
+            </div>
+
         </div>
-    </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 NEXUS. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Scroll reveal animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+
+        // Mouse parallax effect for the 3D cards
+        document.addEventListener('mousemove', function(e) {
+            document.querySelectorAll('.card').forEach(card => {
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+                card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            });
+        });
+
+        // Reset transform on mouse leave
+        document.addEventListener('mouseleave', function() {
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+            });
+        });
+    </script>
 </body>
 </html>
